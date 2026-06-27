@@ -4,12 +4,15 @@ import { CheckCircle2, Package, ArrowRight } from "lucide-react";
 import { api, inr } from "../lib/api";
 
 const OrderSuccess = () => {
-  const { orderId } = useParams();
+  const { orderId, token } = useParams();
   const [order, setOrder] = useState(null);
 
   useEffect(() => {
-    api.get(`/orders/${orderId}`).then((res) => setOrder(res.data)).catch(() => {});
-  }, [orderId]);
+    api
+      .get(`/orders/${orderId}`, { params: { access_token: token } })
+      .then((res) => setOrder(res.data))
+      .catch(() => {});
+  }, [orderId, token]);
 
   if (!order) {
     return (

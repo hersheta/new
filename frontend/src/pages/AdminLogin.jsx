@@ -52,7 +52,7 @@ const AdminLogin = () => {
             </button>
           </form>
           <p className="text-[10px] uppercase tracking-widest text-[#595959] mt-6 font-bold">
-            Demo password: admin123
+            Authorized access only. Session expires after 8 hours.
           </p>
         </div>
       </div>

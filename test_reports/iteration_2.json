@@ -1,0 +1,27 @@
+{
+  "summary": "Iteration 2 — security-hardened build. Backend pytest: 20/20 passed. Verified: JWT admin auth (3-segment HS256), wrong/old password 401, old static token 'vv-admin-secret-token' rejected, fresh JWT works on /api/orders, login rate-limit (5 wrong attempts -> 6th=429 per IP via X-Forwarded-For), /api/seed admin-only, server-side re-pricing (client price=1 ignored, saved subtotal=899), qty bounds (0,-1,100 all 422), unknown product_id=400, order.access_token is 32-char hex, guest GET /api/orders/{id} requires correct ?access_token (403 without/wrong; 200 with), admin JWT bypasses access_token, security headers (X-Content-Type-Options=nosniff, X-Frame-Options=DENY, Referrer-Policy, Strict-Transport-Security), ReDoS-safe search '(a+)+$' returns 200 in <2s. Frontend Playwright: /admin/login has no demo-password hint, wrong password rejected, VerveAdmin@2026 logs in and renders /admin with all 4 stat cards, admin product create+delete works on /admin/products, guest checkout end-to-end COD lands on /order-success/{id}/{token} (token=32 hex) with order-number visible, Razorpay DEMO flow also lands on /order-success/{id}/{token} with RAZORPAY·PAID status visible.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py still uses deprecated FastAPI @app.on_event('startup'/'shutdown'); should migrate to lifespan context manager (cosmetic).",
+    "Rate limiter is in-memory (per-process). Behind multiple workers/instances the 5/15min cap is per-worker, not global. For production, move to Redis/Mongo.",
+    "JWT_SECRET present in /app/backend/.env (committed). Acceptable for preview; production must rotate and load from secret manager.",
+    "Auto-seed runs on every cold start when products==0; fine, but on /api/seed (admin) duplicate insert prevented — good.",
+    "Razorpay endpoints clearly marked MOCKED (intentional)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_api.py"
+  ],
+  "success_rate": {"backend": "100% (20/20)", "frontend": "100% on all required flows"},
+  "test_credentials": "Admin password: VerveAdmin@2026 (returns JWT, 8h expiry).",
+  "seed_data_creation": "Created+deleted TEST_E2E_Product_v2 via admin UI; an orphan TEST product was cleaned up via DELETE /api/products. Created 7 fresh orders during pytest (qty-bound tests + access_token tests) + 2 from UI checkout (COD + Razorpay). They persist in the orders collection (no admin delete-order endpoint).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend regression suite /app/backend/tests/test_api.py covers all 4 security hardening items (JWT admin, server re-price, ReDoS-safe search, guest access_token). Frontend OrderSuccess reads :token param via useParams and passes as ?access_token to GET /api/orders/{id}. URL pattern is /order-success/:orderId/:token. Admin login now password-only, returns JWT (3 base64 segments). Use 'VerveAdmin@2026' as password. Razorpay remains intentionally MOCKED — /api/razorpay/create-order returns fake id, /api/razorpay/verify always {verified:true}.",
+  "rca of the issue": "No bugs found. All security audit items SEC-001..SEC-004 plus rate-limit, seed lockdown, security headers and CORS allow_credentials=False verified."
+}

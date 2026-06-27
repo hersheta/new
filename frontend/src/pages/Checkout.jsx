@@ -48,7 +48,7 @@ const Checkout = () => {
       };
       const res = await api.post("/orders", payload);
       clear();
-      navigate(`/order-success/${res.data.id}`);
+      navigate(`/order-success/${res.data.id}/${res.data.access_token}`);
     } catch (e) {
       const msg = e?.response?.data?.detail || "Could not place order. Check your details.";
       toast.error(typeof msg === "string" ? msg : "Could not place order");

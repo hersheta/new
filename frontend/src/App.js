@@ -42,7 +42,7 @@ function App() {
           <Route path="/shop/:category" element={<StorefrontLayout><Shop /></StorefrontLayout>} />
           <Route path="/product/:id" element={<StorefrontLayout><ProductDetail /></StorefrontLayout>} />
           <Route path="/checkout" element={<StorefrontLayout><Checkout /></StorefrontLayout>} />
-          <Route path="/order-success/:orderId" element={<StorefrontLayout><OrderSuccess /></StorefrontLayout>} />
+          <Route path="/order-success/:orderId/:token" element={<StorefrontLayout><OrderSuccess /></StorefrontLayout>} />
 
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route element={<AdminLayout />}>
