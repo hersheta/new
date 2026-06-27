@@ -1,0 +1,96 @@
+{
+  "theme": "LIGHT",
+  "archetype": "3 (Pastel & Soft) mixed with Neo-Brutalist contrast",
+  "brand": {
+    "name": "Verve & Vanity",
+    "description": "Vibrant e-commerce blending girls' fashion, accessories, and healthy gym snacks.",
+    "vibe": "Soft feminine pastel + bold modern girl-power + clean wellness/fitness aesthetic."
+  },
+  "colors": {
+    "primary": "#FF4D6D",
+    "primary_hover": "#C9184A",
+    "background": "#FFE5EC",
+    "surface": "#FFFFFF",
+    "text_main": "#1C1C1C",
+    "text_muted": "#595959",
+    "border_heavy": "#1C1C1C",
+    "accent_wellness": "#A7E8D0",
+    "accent_fashion": "#C8B6FF"
+  },
+  "typography": {
+    "heading": "Outfit, sans-serif",
+    "body": "Manrope, sans-serif",
+    "weights": {
+      "heading": "800",
+      "body": "500",
+      "button": "700"
+    },
+    "scales": {
+      "h1": "text-5xl md:text-7xl tracking-tighter leading-none",
+      "h2": "text-3xl md:text-5xl tracking-tight leading-tight",
+      "h3": "text-xl md:text-2xl font-bold tracking-tight",
+      "body": "text-base md:text-lg leading-relaxed",
+      "small": "text-sm uppercase tracking-[0.15em] font-bold"
+    }
+  },
+  "spacing": {
+    "section": "py-16 md:py-24",
+    "container": "px-4 md:px-8 max-w-7xl mx-auto",
+    "gap_grid": "gap-8 md:gap-12"
+  },
+  "components": {
+    "button_primary": "bg-[#FF4D6D] text-white font-bold py-4 px-8 rounded-full border-2 border-[#1C1C1C] shadow-[4px_4px_0px_#1C1C1C] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_#1C1C1C] transition-all",
+    "button_secondary": "bg-white text-[#1C1C1C] font-bold py-4 px-8 rounded-full border-2 border-[#1C1C1C] shadow-[4px_4px_0px_#1C1C1C] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_#1C1C1C] transition-all",
+    "card_product": "bg-white border-2 border-[#1C1C1C] rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[8px_8px_0px_#1C1C1C] transition-all duration-300 flex flex-col",
+    "card_image_wrapper": "aspect-[4/5] w-full border-b-2 border-[#1C1C1C] overflow-hidden bg-[#FFE5EC]",
+    "badge_wellness": "bg-[#A7E8D0] text-[#1C1C1C] text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full border-2 border-[#1C1C1C]",
+    "badge_fashion": "bg-[#C8B6FF] text-[#1C1C1C] text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full border-2 border-[#1C1C1C]",
+    "input_field": "w-full bg-white border-2 border-[#1C1C1C] p-4 text-[#1C1C1C] rounded-xl focus:outline-none focus:ring-0 focus:border-[#FF4D6D] shadow-[2px_2px_0px_#1C1C1C]",
+    "header": "sticky top-0 z-50 bg-[#FFE5EC]/90 backdrop-blur-xl border-b-2 border-[#1C1C1C] py-4",
+    "cart_drawer": "fixed inset-y-0 right-0 w-full max-w-md bg-white border-l-2 border-[#1C1C1C] shadow-[-8px_0_0_rgba(28,28,28,0.1)] z-50 flex flex-col",
+    "admin_sidebar": "w-64 bg-[#1C1C1C] text-white min-h-screen p-6 border-r-2 border-[#1C1C1C]"
+  },
+  "images": {
+    "hero_fashion": {
+      "url": "https://images.unsplash.com/photo-1609377375722-46264cf88939?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGFjdGl2ZXdlYXIlMjBzdHlsaXNofGVufDB8fHx8MTc4MjU2NjQ0Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Woman in activewear - Use for hero section or fashion category cover"
+    },
+    "hero_wellness": {
+      "url": "https://images.unsplash.com/photo-1554886729-fe8d4499a108?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHw0fHxoZWFsdGh5JTIwcHJvdGVpbiUyMGJhciUyMHNuYWNrfGVufDB8fHx8MTc4MjU2NjQ0Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Healthy protein snacks - Use for wellness/snacks category cover"
+    },
+    "product_fashion_1": {
+      "url": "https://images.unsplash.com/photo-1631832725617-d28dbbb3a29a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmYXNoaW9uJTIwamV3ZWxyeSUyMGFjY2Vzc29yaWVzfGVufDB8fHx8MTc4MjU2NjQ0Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Fashion jewelry"
+    },
+    "product_snack_1": {
+      "url": "https://images.unsplash.com/photo-1621057621391-7ed446a24b41?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwcHJvdGVpbiUyMGJhciUyMHNuYWNrfGVufDB8fHx8MTc4MjU2NjQ0Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Cookies n cream protein bar"
+    }
+  },
+  "layout": {
+    "grid_hero": "grid grid-cols-1 lg:grid-cols-2 min-h-[80vh] border-b-2 border-[#1C1C1C]",
+    "grid_products": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8"
+  },
+  "micro_interactions": {
+    "hover_card": "Cards lift slightly (-translate-y-2) and cast a sharper, longer hard shadow.",
+    "button_click": "Buttons depress (translate-y-[2px], translate-x-[2px]) and shadow reduces to simulate tactile press.",
+    "cart_open": "Cart drawer slides in from right, overlay fades in.",
+    "page_transition": "Simple fade in."
+  },
+  "testing": {
+    "attribute": "data-testid",
+    "examples": ["hero-shop-button", "product-card-add-to-cart", "cart-checkout-button", "admin-nav-products"]
+  },
+  "instructions_to_main_agent": [
+    "Install Outfit and Manrope fonts from Google Fonts.",
+    "Use @phosphor-icons/react for bold, clear iconography.",
+    "Do not use generic Shadcn cards for the main product grids; follow the custom Neo-brutalist card styling defined in 'components.card_product'.",
+    "Use Shadcn for complex interactions like Modals, Drawers (Cart), and Select (Variants), but override borders and radii to match the neo-brutalist bold girl-power vibe (2px black borders, harsh shadows).",
+    "Build a separate /admin route featuring a dark sidebar and a stark white main content area with data tables (Shadcn tables) that also have the heavy borders.",
+    "Razorpay integration should be mocked for guest checkout.",
+    "Apply `data-testid` to all clickable elements and forms.",
+    "Ensure all images are loaded properly, do not use placeholder text.",
+    "Create a hybrid Hero section that visually splits or merges 'Fashion/Beauty' with 'Gym Snacks' using the defined assets and colors."
+  ]
+}
