@@ -1,55 +1,60 @@
-import { useEffect } from "react";
-import "@/App.css";
+import React from "react";
+import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { Toaster } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import { CartProvider } from "./context/CartContext";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import CartDrawer from "./components/CartDrawer";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
+import ProductDetail from "./pages/ProductDetail";
+import Checkout from "./pages/Checkout";
+import OrderSuccess from "./pages/OrderSuccess";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminProducts from "./pages/AdminProducts";
+import AdminOrders from "./pages/AdminOrders";
+import AdminLayout from "./pages/AdminLayout";
+import NotFound from "./pages/NotFound";
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function StorefrontLayout({ children }) {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="min-h-screen flex flex-col bg-[#FFE5EC]">
+      <Header />
+      <main className="flex-1">{children}</main>
+      <Footer />
+      <CartDrawer />
     </div>
   );
-};
+}
 
 function App() {
   return (
-    <div className="App">
+    <CartProvider>
       <BrowserRouter>
+        <Toaster position="top-right" richColors />
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
+          <Route path="/" element={<StorefrontLayout><Home /></StorefrontLayout>} />
+          <Route path="/shop" element={<StorefrontLayout><Shop /></StorefrontLayout>} />
+          <Route path="/shop/:category" element={<StorefrontLayout><Shop /></StorefrontLayout>} />
+          <Route path="/product/:id" element={<StorefrontLayout><ProductDetail /></StorefrontLayout>} />
+          <Route path="/checkout" element={<StorefrontLayout><Checkout /></StorefrontLayout>} />
+          <Route path="/order-success/:orderId" element={<StorefrontLayout><OrderSuccess /></StorefrontLayout>} />
+
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route element={<AdminLayout />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="/admin/orders" element={<AdminOrders />} />
           </Route>
+
+          <Route path="*" element={<StorefrontLayout><NotFound /></StorefrontLayout>} />
         </Routes>
       </BrowserRouter>
-    </div>
+    </CartProvider>
   );
 }
 
